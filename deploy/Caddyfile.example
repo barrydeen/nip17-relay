@@ -1,0 +1,9 @@
+# Example Caddyfile for terminating TLS (HTTPS / WSS) in front of nip17-relay.
+# Replace relay.example.com with your domain and ensure your nip17-relay config sets:
+#   relay_url = "wss://relay.example.com"
+#
+# Caddy automatically provisions Let's Encrypt certificates and proxies WebSockets.
+
+relay.example.com {
+    reverse_proxy 127.0.0.1:8080
+}

@@ -1,0 +1,74 @@
+# NIP-17 Web of Trust Relay Configuration
+
+# Socket address to bind the HTTP/WebSocket relay server to
+listen_addr = "0.0.0.0:8080"
+
+# Public WebSocket URL of this relay (used for NIP-42 AUTH verification)
+relay_url = "wss://dm.example.com"
+
+# Operator's Nostr public key (64-char hex or npub1... Bech32)
+# This pubkey is hop 0 of the Web of Trust.
+operator_pubkey = "npub1..."
+
+# Path to the SQLite database file
+database_path = "nip17-relay.db"
+
+[wot]
+# Public relays queried to discover kind 3 follow lists
+bootstrap_relays = [
+  "wss://purplepag.es",
+  "wss://relay.damus.io",
+  "wss://nos.lol",
+  "wss://relay.primal.net",
+]
+
+# Maximum social graph distance from operator_pubkey:
+# 0 = operator only, 1 = operator + follows, 2 = operator + follows + follows-of-follows
+max_hops = 2
+
+# How often to refresh the Web of Trust graph (in seconds)
+refresh_interval_secs = 3600
+
+# Timeout per upstream relay query during WoT refresh (in seconds)
+relay_timeout_secs = 15
+
+# Number of pubkeys to query per upstream REQ batch
+batch_size = 150
+
+# Hard upper bound on total pubkeys kept in the Web of Trust
+max_wot_size = 500000
+
+# Additional pubkeys always allowed (64-char hex or npub1...)
+extra_allowed_pubkeys = []
+
+# Pubkeys explicitly denied even if reachable via the WoT (64-char hex or npub1...)
+blocked_pubkeys = []
+
+[policy]
+# Require every p-tagged recipient of a kind 1059 gift wrap to be in the WoT
+require_recipient_in_wot = true
+
+# Allow unauthenticated clients to query kind 10050 DM relay lists
+public_read_dm_relay_list = true
+
+# Allowed clock skew for NIP-42 AUTH event timestamps (in seconds)
+auth_time_tolerance_secs = 600
+
+# Maximum incoming WebSocket message / event payload size (in bytes)
+max_event_bytes = 65536
+
+# Maximum concurrent subscriptions per WebSocket connection
+max_subscriptions_per_conn = 20
+
+# Maximum filters allowed in a single REQ message
+max_filters_per_req = 10
+
+# Maximum number of events returned per REQ query
+max_limit = 500
+
+[info]
+name = "NIP-17 WoT Relay"
+description = "Private NIP-17 direct message relay protected by Web of Trust and NIP-42 authentication"
+# contact = "mailto:admin@example.com"
+# icon = "https://example.com/icon.png"
+# banner = "https://example.com/banner.png"

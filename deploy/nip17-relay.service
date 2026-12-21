@@ -1,0 +1,42 @@
+[Unit]
+Description=NIP-17 Web of Trust Nostr Relay
+Documentation=https://github.com/barrydeen/nip17-relay
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nip17-relay
+Group=nip17-relay
+WorkingDirectory=/var/lib/nip17-relay
+StateDirectory=nip17-relay
+ConfigurationDirectory=nip17-relay
+Environment=RUST_LOG=nip17_relay=info
+ExecStart=/usr/local/bin/nip17-relay --config /etc/nip17-relay/config.toml
+Restart=on-failure
+RestartSec=5s
+LimitNOFILE=65536
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+RestrictRealtime=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallFilter=@system-service
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+ReadWritePaths=/var/lib/nip17-relay
+ReadOnlyPaths=/etc/nip17-relay
+
+[Install]
+WantedBy=multi-user.target
